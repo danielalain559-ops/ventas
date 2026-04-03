@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Blood Strike Market | Inicio</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="grid-overlay"></div>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+            <i class="fas fa-skull-crossbones logo-icon"></i>
+            <h2>BLOOD<span style="color:#ff7b2c;">STRIKE</span> Market</h2>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <span id="roleDisplay" class="role-badge user"><i class="fas fa-eye"></i> Modo: VISITANTE</span>
+            <button id="toggleRoleBtn" class="switch-btn"><i class="fas fa-exchange-alt"></i> Cambiar modo</button>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>🔥 Venta de Cuentas Élite</h1>
+        <div class="price-global"><span><i class="fas fa-coins"></i> Precio referencial</span><span class="price-number">240</span><span>SALVOS</span></div>
+        <p><i class="fas fa-shield-alt"></i> Cuentas verificadas · Escaparate eterno</p>
+    </div>
+
+    <div class="market-header"><h2><i class="fas fa-store"></i> Cuentas en venta</h2><span><i class="fas fa-infinity"></i> Siempre activas</span></div>
+    <div id="accountsContainer" class="accounts-grid"></div>
+
+    <div id="adminZone"></div>
+
+    <div class="footer"><i class="fas fa-skull"></i> Blood Strike Market · Venta oficial · Los datos se guardan en tu navegador para siempre</div>
+</div>
+
+<div id="imageModal" class="modal"><span class="modal-close">&times;</span><img id="modalImg" src=""></div>
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/admin.js"></script>
+<script>
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', () => {
+        loadAllAccounts();
+        setupRoleSystem();
+        setupModal();
+        renderAccounts();
+        renderAdminPanel();
+    });
+</script>
+</body>
+</html>
